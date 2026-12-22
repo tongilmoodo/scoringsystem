@@ -8,7 +8,7 @@ import { useAuth } from '@/lib/useAuth';
 import { useActiveTournament } from '@/lib/useTournament';
 import PinPad from '@/components/PinPad';
 import Flag from '@/components/Flag';
-import { countryName, getFlagEmoji } from '@/lib/countries';
+import { countryName } from '@/lib/countries';
 import { ATHLETE_SELECT, ROUND_LABELS, type Match } from '@/lib/types';
 
 interface MedalRow {
@@ -301,7 +301,7 @@ export default function ResultsPage() {
           isForm ? 'Form' : ROUND_LABELS[m.round],
           m.blue?.name ?? 'TBD',
           isForm ? '' : (m.red?.name ?? 'TBD'),
-          m.blue_score,
+          isForm ? (m.blue_score / 10).toFixed(1) : m.blue_score,
           isForm ? '' : m.red_score,
           isForm ? (m.blue?.name ?? '') : (winnerOf(m)?.name ?? ''),
           isForm ? 'score' : (m.win_method ?? ''),
@@ -450,7 +450,7 @@ export default function ResultsPage() {
                             name: m.blue?.name ?? 'TBD',
                             countryCode: m.blue?.country_code,
                             team: m.blue?.team,
-                            detail: String(m.blue_score),
+                            detail: (m.blue_score / 10).toFixed(1),
                           }))
                       : computeSparringStandings(sub.matches);
 
@@ -477,8 +477,10 @@ export default function ResultsPage() {
                                 <td className="p-1.5 font-bold">{r.placeLabel}</td>
                                 <td className="p-1.5 font-medium">{r.name}</td>
                                 <td className="p-1.5 text-gray-300 print:text-gray-700">
-                                  {r.countryCode ? `${getFlagEmoji(r.countryCode)} ` : ''}
-                                  {r.team ?? (r.countryCode ? countryName(r.countryCode) : '')}
+                                  <span className="inline-flex items-center gap-2">
+                                    {r.countryCode && <Flag code={r.countryCode} size={18} />}
+                                    <span>{r.team ?? (r.countryCode ? countryName(r.countryCode) : '')}</span>
+                                  </span>
                                 </td>
                                 <td className="p-1.5 text-right font-bold tabular-nums">{r.detail}</td>
                               </tr>
