@@ -1,12 +1,12 @@
 'use client';
 
+import { useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import CourtDisplay from '@/components/CourtDisplay';
 import { useTournamentBySlug } from '@/lib/useTournament';
 import { useLoadTimeout } from '@/lib/loadState';
+import { useKiosk, requestKioskFullscreen } from '@/lib/useKiosk';
 import LoadFallback from '@/components/ui/LoadFallback';
-
-import { useEffect } from 'react';
 
 export default function SingleCourtScoreboard() {
   const params = useParams();
@@ -14,6 +14,8 @@ export default function SingleCourtScoreboard() {
   const court = Number(params.court) === 2 ? 2 : 1;
   const { tournament, loading, error, retry, attempt } = useTournamentBySlug(slug);
   const timedOut = useLoadTimeout(loading ? 'loading' : 'ready', attempt);
+
+  useKiosk(false);
 
   useEffect(() => {
     if (typeof window !== 'undefined') localStorage.removeItem('scoreboard_match_id');
@@ -30,7 +32,10 @@ export default function SingleCourtScoreboard() {
   }
 
   return (
-    <main className="screen-fill overflow-hidden bg-black">
+    <main
+      onClick={requestKioskFullscreen}
+      className="screen-fill kiosk overflow-hidden bg-black"
+    >
       <CourtDisplay court={court} tournamentId={tournament.id} big />
     </main>
   );
