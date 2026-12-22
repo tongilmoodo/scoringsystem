@@ -77,7 +77,8 @@ BEGIN
   ('Zulfa hassan',           'Kenya',   'KE', 'Junior Girls — Forms — Yellow Belt', 'Individual Sparring — Girls Junior — 12 Years'),
   ('Suleiman Hassan',        'Kenya',   'KE', 'Junior Boys — Forms — Yellow Belt',  'Individual Sparring — Boys Junior — 9–10 Years'),
   ('Aisha Swalleh',          'Kenya',   'KE', 'Youth Female — Forms — Yellow Belt', 'Individual Sparring — Female Youth — 13 Years'),
-  ('Hafswa musa',            'Kenya',   'KE', 'Youth Female — Forms — Blue Belt',   'Individual Sparring — Female Youth — 16 Years');
+  ('Hafswa musa',            'Kenya',   'KE', 'Youth Female — Forms — Blue Belt',   'Individual Sparring — Female Youth — 16 Years'),
+  ('Samuel Misto',           'Kenya',   'KE', 'Youth Male — Forms — Green Belt',    'Individual Sparring — Male Youth — 17 Years');
 
   FOR v_rec IN SELECT * FROM _seed_athletes LOOP
     -- Insert into Forms event
