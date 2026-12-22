@@ -69,7 +69,7 @@ BEGIN
   ('Angel Mwende',           'Kenya',   'KE', 'Youth Female — Forms — White Belt',  'Individual Sparring — Female Youth — 16 Years'),
   ('Pendo Grace',            'Kenya',   'KE', 'Youth Female — Forms — White Belt',  'Individual Sparring — Female Youth — 16 Years'),
   ('Faris Luvembe',          'Kenya',   'KE', 'Youth Male — Forms — Blue Belt',     'Individual Sparring — Male Youth — 17 Years'),
-  ('Joseph Clement',         'Kenya',   'KE', 'Youth Male — Forms — Brown Belt',    'Individual Sparring — Male Youth — 17 Years'),
+  ('Yusuf Khamis',           'Kenya',   'KE', 'Youth Male — Forms — Brown Belt',    'Individual Sparring — Male Youth — 17 Years'),
   ('Leon Trevor',            'Kenya',   'KE', 'Youth Male — Forms — Blue Belt',     'Individual Sparring — Male Youth — 17 Years'),
   ('Nicole Imily',           'Kenya',   'KE', 'Youth Female — Forms — Green Belt',  'Individual Sparring — Female Youth — 17 Years'),
   ('Mwanashabani bakari',    'Kenya',   'KE', 'Junior Girls — Forms — Yellow Belt', 'Individual Sparring — Girls Junior — 11 Years'),
