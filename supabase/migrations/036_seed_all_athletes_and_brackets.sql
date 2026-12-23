@@ -28,8 +28,6 @@ DECLARE
   v_r INT;
   v_i INT;
   v_match_count INT;
-  v_match_ids UUID[][];
-  v_round_ids UUID[];
   v_next_id UUID;
   v_next_pos player_side;
   v_blue_id UUID;
@@ -235,6 +233,12 @@ BEGIN
   -- ============================================================
   -- 3. Generate Form matches for any newly added Form athletes
   -- ============================================================
+  CREATE TEMP TABLE _bracket_slots (
+    round_idx INT,
+    slot_idx INT,
+    match_id UUID
+  ) ON COMMIT DROP;
+
   FOR v_ev IN
     SELECT e.id, e.name, e.rounds, e.round_duration_seconds, e.break_duration_seconds
     FROM events e
@@ -273,6 +277,12 @@ BEGIN
   -- ============================================================
   -- 4. Generate Single-Elimination Brackets for all Sparring events (2–16 athletes)
   -- ============================================================
+  CREATE TEMP TABLE _bracket_slots (
+    round_idx INT,
+    slot_idx INT,
+    match_id UUID
+  ) ON COMMIT DROP;
+
   FOR v_ev IN
     SELECT e.id, e.name, e.rounds, e.round_duration_seconds, e.break_duration_seconds
     FROM events e
@@ -331,17 +341,15 @@ BEGIN
     END LOOP;
 
     -- Pre-allocate UUIDs for every round (insert later rounds first for FK)
-    v_match_ids := ARRAY[]::UUID[][];
+    DELETE FROM _bracket_slots;
     FOR v_r IN 1..v_num_rounds LOOP
       v_match_count := v_size / (2 ^ v_r)::INT;
-      v_round_ids := ARRAY[]::UUID[];
       FOR v_i IN 1..v_match_count LOOP
-        v_round_ids := array_append(v_round_ids, gen_random_uuid());
+        INSERT INTO _bracket_slots (round_idx, slot_idx, match_id)
+        VALUES (v_r, v_i, gen_random_uuid());
       END LOOP;
-      v_match_ids := array_cat(v_match_ids, ARRAY[v_round_ids]);
     END LOOP;
 
-    -- Compute starting match_number per round (round 1 = 1..k, etc.)
     -- Insert from final down to round 1 so next_match_id exists
     FOR v_r IN REVERSE v_num_rounds..1 LOOP
       v_match_count := v_size / (2 ^ v_r)::INT;
@@ -353,7 +361,9 @@ BEGIN
 
       FOR v_i IN 1..v_match_count LOOP
         IF v_r < v_num_rounds THEN
-          v_next_id := v_match_ids[v_r + 1][((v_i - 1) / 2) + 1];
+          SELECT match_id INTO v_next_id
+          FROM _bracket_slots
+          WHERE round_idx = v_r + 1 AND slot_idx = ((v_i - 1) / 2) + 1;
           v_next_pos := CASE WHEN (v_i - 1) % 2 = 0 THEN 'blue'::player_side ELSE 'red'::player_side END;
         ELSE
           v_next_id := NULL;
@@ -375,7 +385,7 @@ BEGIN
           timer_seconds, max_time, break_timer_seconds, takedown_timer_seconds,
           next_match_id, next_match_position
         ) VALUES (
-          v_match_ids[v_r][v_i],
+          (SELECT match_id FROM _bracket_slots WHERE round_idx = v_r AND slot_idx = v_i),
           v_ev.id,
           CASE WHEN v_r = 1 THEN ((v_i - 1) % 2) + 1 ELSE NULL END,
           v_round_names[v_r]::match_round,
