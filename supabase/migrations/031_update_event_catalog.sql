@@ -97,41 +97,41 @@ BEGIN
   -- 6. INDIVIDUAL SPARRING BOYS - JUNIOR (5 age groups, 1 round x 2 min)
   -- ============================================
   INSERT INTO events (tournament_id, name, category, gender, age_group, division, rounds, round_duration_seconds, break_duration_seconds, timer_duration_seconds, status) VALUES
-  (v_tid, 'Individual Sparring — Boys Junior — 5–6 Years', 'sparring_kumite', 'male', 'junior', '5–6 Years', 1, 120, 0, 120, 'live'),
-  (v_tid, 'Individual Sparring — Boys Junior — 7–8 Years', 'sparring_kumite', 'male', 'junior', '7–8 Years', 1, 120, 0, 120, 'live'),
-  (v_tid, 'Individual Sparring — Boys Junior — 9–10 Years', 'sparring_kumite', 'male', 'junior', '9–10 Years', 1, 120, 0, 120, 'live'),
-  (v_tid, 'Individual Sparring — Boys Junior — 11 Years', 'sparring_kumite', 'male', 'junior', '11 Years', 1, 120, 0, 120, 'live'),
-  (v_tid, 'Individual Sparring — Boys Junior — 12 Years', 'sparring_kumite', 'male', 'junior', '12 Years', 1, 120, 0, 120, 'live');
+  (v_tid, 'Individual Sparring — Boys Junior — 5–6 Years', 'sparring_kumite', 'male', 'junior', '5–6 Years', 2, 120, 30, 120, 'live'),
+  (v_tid, 'Individual Sparring — Boys Junior — 7–8 Years', 'sparring_kumite', 'male', 'junior', '7–8 Years', 2, 120, 30, 120, 'live'),
+  (v_tid, 'Individual Sparring — Boys Junior — 9–10 Years', 'sparring_kumite', 'male', 'junior', '9–10 Years', 2, 120, 30, 120, 'live'),
+  (v_tid, 'Individual Sparring — Boys Junior — 11 Years', 'sparring_kumite', 'male', 'junior', '11 Years', 2, 120, 30, 120, 'live'),
+  (v_tid, 'Individual Sparring — Boys Junior — 12 Years', 'sparring_kumite', 'male', 'junior', '12 Years', 2, 120, 30, 120, 'live');
 
   -- ============================================
   -- 7. INDIVIDUAL SPARRING GIRLS - JUNIOR (5 age groups, 1 round x 2 min)
   -- ============================================
   INSERT INTO events (tournament_id, name, category, gender, age_group, division, rounds, round_duration_seconds, break_duration_seconds, timer_duration_seconds, status) VALUES
-  (v_tid, 'Individual Sparring — Girls Junior — 5–6 Years', 'sparring_kumite', 'female', 'junior', '5–6 Years', 1, 120, 0, 120, 'live'),
-  (v_tid, 'Individual Sparring — Girls Junior — 7–8 Years', 'sparring_kumite', 'female', 'junior', '7–8 Years', 1, 120, 0, 120, 'live'),
-  (v_tid, 'Individual Sparring — Girls Junior — 9–10 Years', 'sparring_kumite', 'female', 'junior', '9–10 Years', 1, 120, 0, 120, 'live'),
-  (v_tid, 'Individual Sparring — Girls Junior — 11 Years', 'sparring_kumite', 'female', 'junior', '11 Years', 1, 120, 0, 120, 'live'),
-  (v_tid, 'Individual Sparring — Girls Junior — 12 Years', 'sparring_kumite', 'female', 'junior', '12 Years', 1, 120, 0, 120, 'live');
+  (v_tid, 'Individual Sparring — Girls Junior — 5–6 Years', 'sparring_kumite', 'female', 'junior', '5–6 Years', 2, 120, 30, 120, 'live'),
+  (v_tid, 'Individual Sparring — Girls Junior — 7–8 Years', 'sparring_kumite', 'female', 'junior', '7–8 Years', 2, 120, 30, 120, 'live'),
+  (v_tid, 'Individual Sparring — Girls Junior — 9–10 Years', 'sparring_kumite', 'female', 'junior', '9–10 Years', 2, 120, 30, 120, 'live'),
+  (v_tid, 'Individual Sparring — Girls Junior — 11 Years', 'sparring_kumite', 'female', 'junior', '11 Years', 2, 120, 30, 120, 'live'),
+  (v_tid, 'Individual Sparring — Girls Junior — 12 Years', 'sparring_kumite', 'female', 'junior', '12 Years', 2, 120, 30, 120, 'live');
 
   -- ============================================
   -- 8. INDIVIDUAL SPARRING MALE - YOUTH (5 age groups, 1 round x 2 min)
   -- ============================================
   INSERT INTO events (tournament_id, name, category, gender, age_group, division, rounds, round_duration_seconds, break_duration_seconds, timer_duration_seconds, status) VALUES
-  (v_tid, 'Individual Sparring — Male Youth — 13 Years', 'sparring_kumite', 'male', 'youth', '13 Years', 1, 120, 0, 120, 'live'),
-  (v_tid, 'Individual Sparring — Male Youth — 14 Years', 'sparring_kumite', 'male', 'youth', '14 Years', 1, 120, 0, 120, 'live'),
-  (v_tid, 'Individual Sparring — Male Youth — 15 Years', 'sparring_kumite', 'male', 'youth', '15 Years', 1, 120, 0, 120, 'live'),
-  (v_tid, 'Individual Sparring — Male Youth — 16 Years', 'sparring_kumite', 'male', 'youth', '16 Years', 1, 120, 0, 120, 'live'),
-  (v_tid, 'Individual Sparring — Male Youth — 17 Years', 'sparring_kumite', 'male', 'youth', '17 Years', 1, 120, 0, 120, 'live');
+  (v_tid, 'Individual Sparring — Male Youth — 13 Years', 'sparring_kumite', 'male', 'youth', '13 Years', 2, 120, 30, 120, 'live'),
+  (v_tid, 'Individual Sparring — Male Youth — 14 Years', 'sparring_kumite', 'male', 'youth', '14 Years', 2, 120, 30, 120, 'live'),
+  (v_tid, 'Individual Sparring — Male Youth — 15 Years', 'sparring_kumite', 'male', 'youth', '15 Years', 2, 120, 30, 120, 'live'),
+  (v_tid, 'Individual Sparring — Male Youth — 16 Years', 'sparring_kumite', 'male', 'youth', '16 Years', 2, 120, 30, 120, 'live'),
+  (v_tid, 'Individual Sparring — Male Youth — 17 Years', 'sparring_kumite', 'male', 'youth', '17 Years', 2, 120, 30, 120, 'live');
 
   -- ============================================
   -- 9. INDIVIDUAL SPARRING FEMALE - YOUTH (5 age groups, 1 round x 2 min)
   -- ============================================
   INSERT INTO events (tournament_id, name, category, gender, age_group, division, rounds, round_duration_seconds, break_duration_seconds, timer_duration_seconds, status) VALUES
-  (v_tid, 'Individual Sparring — Female Youth — 13 Years', 'sparring_kumite', 'female', 'youth', '13 Years', 1, 120, 0, 120, 'live'),
-  (v_tid, 'Individual Sparring — Female Youth — 14 Years', 'sparring_kumite', 'female', 'youth', '14 Years', 1, 120, 0, 120, 'live'),
-  (v_tid, 'Individual Sparring — Female Youth — 15 Years', 'sparring_kumite', 'female', 'youth', '15 Years', 1, 120, 0, 120, 'live'),
-  (v_tid, 'Individual Sparring — Female Youth — 16 Years', 'sparring_kumite', 'female', 'youth', '16 Years', 1, 120, 0, 120, 'live'),
-  (v_tid, 'Individual Sparring — Female Youth — 17 Years', 'sparring_kumite', 'female', 'youth', '17 Years', 1, 120, 0, 120, 'live');
+  (v_tid, 'Individual Sparring — Female Youth — 13 Years', 'sparring_kumite', 'female', 'youth', '13 Years', 2, 120, 30, 120, 'live'),
+  (v_tid, 'Individual Sparring — Female Youth — 14 Years', 'sparring_kumite', 'female', 'youth', '14 Years', 2, 120, 30, 120, 'live'),
+  (v_tid, 'Individual Sparring — Female Youth — 15 Years', 'sparring_kumite', 'female', 'youth', '15 Years', 2, 120, 30, 120, 'live'),
+  (v_tid, 'Individual Sparring — Female Youth — 16 Years', 'sparring_kumite', 'female', 'youth', '16 Years', 2, 120, 30, 120, 'live'),
+  (v_tid, 'Individual Sparring — Female Youth — 17 Years', 'sparring_kumite', 'female', 'youth', '17 Years', 2, 120, 30, 120, 'live');
 
   -- ============================================
   -- 10. INDIVIDUAL SPARRING MALE - ADULT BELOW BLACK BELT (3 belts x 5 weights = 15)
