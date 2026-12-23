@@ -242,22 +242,24 @@ export default function ResultsPage() {
     (a, b) => b.gold - a.gold || b.silver - a.silver || b.bronze - a.bronze
   );
 
-  // Build hierarchical clusters -> sub-events -> matches
+  // Build hierarchical clusters -> sub-events -> top-4 standings (exclude unparticipated categories)
   type SubEventGroup = {
     eventId: string;
     eventName: string;
     subLabel: string;
     category: string;
+    isForm: boolean;
     matches: Match[];
+    rows: StandingRow[];
   };
   type ClusterGroup = {
     clusterKey: string;
     clusterTitle: string;
     order: number;
-    subEvents: Record<string, SubEventGroup>;
+    subEvents: SubEventGroup[];
   };
 
-  const allClusters = completed.reduce((acc, m) => {
+  const clusterMap = completed.reduce((acc, m) => {
     const evName = eventOf(m)?.name ?? 'Unnamed Event';
     const evCat = eventOf(m)?.category ?? '';
     const { clusterKey, clusterTitle, order, subLabel } = getClusterForEvent(evName);
@@ -276,9 +278,49 @@ export default function ResultsPage() {
     }
     acc[clusterKey].subEvents[m.event_id].matches.push(m);
     return acc;
-  }, {} as Record<string, ClusterGroup>);
+  }, {} as Record<string, { clusterKey: string; clusterTitle: string; order: number; subEvents: Record<string, { eventId: string; eventName: string; subLabel: string; category: string; matches: Match[] }> }>);
 
-  const sortedClusters = Object.values(allClusters).sort((a, b) => a.order - b.order);
+  const sortedClusters: ClusterGroup[] = Object.values(clusterMap)
+    .map((cluster) => {
+      const subEvents: SubEventGroup[] = Object.values(cluster.subEvents)
+        .map((sub) => {
+          const isForm = isFormCategory(sub.category);
+          const rows: StandingRow[] = (isForm
+            ? [...sub.matches]
+                .filter((m) => m.blue_score > 0)
+                .sort((a, b) => b.blue_score - a.blue_score)
+                .map((m, idx) => ({
+                  id: m.id,
+                  placeLabel:
+                    idx === 0
+                      ? '1st — Gold'
+                      : idx === 1
+                      ? '2nd — Silver'
+                      : idx === 2
+                      ? '3rd — Bronze'
+                      : ordinal(idx + 1),
+                  name: m.blue?.name ?? 'TBD',
+                  countryCode: m.blue?.country_code,
+                  team: m.blue?.team,
+                  detail: (m.blue_score / 10).toFixed(1),
+                }))
+            : computeSparringStandings(sub.matches)
+          ).slice(0, 4);
+
+          return { ...sub, isForm, rows };
+        })
+        .filter((sub) => sub.rows.length > 0);
+
+      return {
+        clusterKey: cluster.clusterKey,
+        clusterTitle: cluster.clusterTitle,
+        order: cluster.order,
+        subEvents,
+      };
+    })
+    .filter((cluster) => cluster.subEvents.length > 0)
+    .sort((a, b) => a.order - b.order);
+
   const visibleClusters =
     clusterFilter === 'all' ? sortedClusters : sortedClusters.filter((c) => c.clusterKey === clusterFilter);
 
@@ -420,9 +462,7 @@ export default function ResultsPage() {
             <p className="text-gray-500">No completed matches yet.</p>
           </div>
         ) : (
-          visibleClusters.map((cluster) => {
-            const subEvents = Object.values(cluster.subEvents);
-            return (
+          visibleClusters.map((cluster) => (
               <section
                 key={cluster.clusterKey}
                 className="rounded-xl border border-gray-800 bg-gray-900 p-4 print:border-gray-400 print:bg-white"
@@ -432,30 +472,7 @@ export default function ResultsPage() {
                 </h2>
 
                 <div className="flex flex-col gap-4">
-                  {subEvents.map((sub) => {
-                    const isForm = isFormCategory(sub.category);
-                    const rows: StandingRow[] = (isForm
-                      ? [...sub.matches]
-                          .sort((a, b) => b.blue_score - a.blue_score)
-                          .map((m, idx) => ({
-                            id: m.id,
-                            placeLabel:
-                              idx === 0
-                                ? '1st — Gold'
-                                : idx === 1
-                                ? '2nd — Silver'
-                                : idx === 2
-                                ? '3rd — Bronze'
-                                : ordinal(idx + 1),
-                            name: m.blue?.name ?? 'TBD',
-                            countryCode: m.blue?.country_code,
-                            team: m.blue?.team,
-                            detail: (m.blue_score / 10).toFixed(1),
-                          }))
-                      : computeSparringStandings(sub.matches)
-                    ).slice(0, 4);
-
-                    return (
+                  {cluster.subEvents.map((sub) => (
                       <div key={sub.eventId} className="print:break-inside-avoid">
                         {sub.subLabel && (
                           <h3 className="mb-1.5 text-sm font-bold text-amber-400 print:text-gray-800">
@@ -469,11 +486,11 @@ export default function ResultsPage() {
                               <th className="w-32 p-1.5">Place</th>
                               <th className="p-1.5">Athlete</th>
                               <th className="p-1.5">Country / Team</th>
-                              <th className="p-1.5 text-right">{isForm ? 'Score' : 'Result'}</th>
+                              <th className="p-1.5 text-right">{sub.isForm ? 'Score' : 'Result'}</th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-gray-800 print:divide-gray-200">
-                            {rows.map((r) => (
+                            {sub.rows.map((r) => (
                               <tr key={r.id}>
                                 <td className="p-1.5 font-bold">{r.placeLabel}</td>
                                 <td className="p-1.5 font-medium">{r.name}</td>
@@ -489,12 +506,10 @@ export default function ResultsPage() {
                           </tbody>
                         </table>
                       </div>
-                    );
-                  })}
+                    ))}
                 </div>
               </section>
-            );
-          })
+            ))
         )}
       </div>
     </main>
