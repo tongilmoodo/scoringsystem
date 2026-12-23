@@ -44,7 +44,7 @@ BEGIN
   ('Silas Wanjala',      'Kenya',   'KE', 'Individual Sparring — Male Youth — 16 Years'),
   -- 17 Years
   ('Yusuf Khamis',       'Kenya',   'KE', 'Individual Sparring — Male Youth — 17 Years'),
-  ('Joshua Mutua',       'Kenya',   'KE', 'Individual Sparring — Male Youth — 17 Years'),
+  ('Joseph Mutua',       'Kenya',   'KE', 'Individual Sparring — Male Youth — 17 Years'),
   ('Alan Buluma',        'Kenya',   'KE', 'Individual Sparring — Male Youth — 17 Years'),
   ('Erick Wekesa',       'Kenya',   'KE', 'Individual Sparring — Male Youth — 17 Years'),
   ('Maxwell Wamalwa',    'Kenya',   'KE', 'Individual Sparring — Male Youth — 17 Years'),
