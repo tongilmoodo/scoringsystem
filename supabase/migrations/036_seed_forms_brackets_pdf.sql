@@ -73,8 +73,6 @@ BEGIN
   ('Ledisha Mukhwana',           'Kenya', 'KE', 'Youth Female — Forms — White Belt'),
   ('Purity Wanjala',             'Kenya', 'KE', 'Youth Female — Forms — White Belt'),
   ('Abigael Nangila',            'Kenya', 'KE', 'Youth Female — Forms — White Belt'),
-  -- YOUTH FEMALE - FORMS (Yellow Belt)
-  ('Aisha Swalleh Mwakauzwa',    'Kenya', 'KE', 'Youth Female — Forms — Yellow Belt'),
   -- YOUTH FEMALE - FORMS (Green Belt)
   ('Lavender Andika',            'Kenya', 'KE', 'Youth Female — Forms — Green Belt'),
   ('Nicole Imily',               'Kenya', 'KE', 'Youth Female — Forms — Green Belt'),

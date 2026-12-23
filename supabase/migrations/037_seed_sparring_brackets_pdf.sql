@@ -72,7 +72,6 @@ BEGIN
   ('Clinton Wafula',             'Kenya', 'KE', 'Individual Sparring — Male Youth — 17 Years'),
 
   -- FEMALE YOUTH
-  ('Aisha Swalleh Mwakauzwa',    'Kenya', 'KE', 'Individual Sparring — Female Youth — 13 Years'),
   ('Angel Riziki',               'Kenya', 'KE', 'Individual Sparring — Female Youth — 13 Years'),
   ('Belinda Nelima',             'Kenya', 'KE', 'Individual Sparring — Female Youth — 13 Years'),
   ('Branice Naliaka',            'Kenya', 'KE', 'Individual Sparring — Female Youth — 13 Years'),
