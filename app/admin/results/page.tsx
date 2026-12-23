@@ -116,42 +116,10 @@ function computeSparringStandings(matches: Match[]): StandingRow[] {
 
   const byRound = (r: Match['round']) => matches.filter((m) => m.round === r && m.winner_id);
 
-  // 1st (Gold) & 2nd (Silver) from Final
+  // Only include participants who reached & completed the Final (1st Gold & 2nd Silver)
   for (const m of byRound('final')) {
     pushAthlete(winnerOf(m), '1st — Gold', `Final: ${scoreLine(m)}`);
     pushAthlete(loserOf(m), '2nd — Silver', `Final: ${scoreLine(m)}`);
-  }
-
-  // 3rd (Bronze) from 3rd-place match if played, otherwise Semi-Final losers
-  const thirdMatches = byRound('third_place');
-  if (thirdMatches.length > 0) {
-    for (const m of thirdMatches) {
-      pushAthlete(winnerOf(m), '3rd — Bronze', `3rd Place: ${scoreLine(m)}`);
-      pushAthlete(loserOf(m), '4th', `3rd Place: ${scoreLine(m)}`);
-    }
-  } else {
-    for (const m of byRound('semi_final')) {
-      pushAthlete(loserOf(m), '3rd — Bronze', `Semi Final: ${scoreLine(m)}`);
-    }
-  }
-
-  // Remaining eliminated athletes from earlier rounds (QF -> R16 -> R32)
-  let nextRank = rows.length + 1;
-  const earlierRounds: { round: Match['round']; label: string }[] = [
-    { round: 'quarter_final', label: 'Quarter Final' },
-    { round: 'round_of_16', label: 'Round of 16' },
-    { round: 'round_of_32', label: 'Round of 32' },
-  ];
-  for (const { round, label } of earlierRounds) {
-    const roundMatches = byRound(round);
-    if (roundMatches.length === 0) continue;
-    for (const m of roundMatches) {
-      const loser = loserOf(m);
-      if (loser && !seen.has(loser.id)) {
-        pushAthlete(loser, ordinal(nextRank), `${label}: ${scoreLine(m)}`);
-        nextRank += 1;
-      }
-    }
   }
 
   return rows;
