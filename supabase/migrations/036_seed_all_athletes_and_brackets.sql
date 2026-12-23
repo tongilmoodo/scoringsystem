@@ -78,10 +78,10 @@ BEGIN
     IF NOT EXISTS (SELECT 1 FROM events WHERE tournament_id = v_tid AND name = v_rec.ev_name) THEN
       INSERT INTO events (
         tournament_id, name, category, gender, age_group, belt_rank, division, weight_class,
-        rounds, round_duration_seconds, break_duration_seconds, timer_duration_seconds, status, description
+        rounds, round_duration_seconds, break_duration_seconds, timer_duration_seconds, description
       ) VALUES (
         v_tid, v_rec.ev_name, 'sparring_kumite', v_rec.gender, 'adult', v_rec.belt_rank, v_rec.division, v_rec.division,
-        2, 120, 30, 120, 'live', '2 rounds x 2 min / 30s break'
+        2, 120, 30, 120, '2 rounds x 2 min / 30s break'
       );
     END IF;
   END LOOP;
