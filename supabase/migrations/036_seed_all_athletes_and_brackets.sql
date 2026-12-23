@@ -87,13 +87,14 @@ BEGIN
   -- ============================================================
   -- 2. Stage all new athletes (Forms & Sparring)
   -- ============================================================
-  CREATE TEMP TABLE _reg_athletes (
+  CREATE TEMP TABLE IF NOT EXISTS _reg_athletes (
     name TEXT,
     team TEXT,
     country_code CHAR(2),
     forms_event TEXT,
     sparring_event TEXT
   ) ON COMMIT DROP;
+  TRUNCATE _reg_athletes;
 
   INSERT INTO _reg_athletes (name, team, country_code, forms_event, sparring_event) VALUES
   -- Group 1
@@ -233,11 +234,12 @@ BEGIN
   -- ============================================================
   -- 3. Generate Form matches for any newly added Form athletes
   -- ============================================================
-  CREATE TEMP TABLE _bracket_slots (
+  CREATE TEMP TABLE IF NOT EXISTS _bracket_slots (
     round_idx INT,
     slot_idx INT,
     match_id UUID
   ) ON COMMIT DROP;
+  TRUNCATE _bracket_slots;
 
   FOR v_ev IN
     SELECT e.id, e.name, e.rounds, e.round_duration_seconds, e.break_duration_seconds
@@ -277,11 +279,12 @@ BEGIN
   -- ============================================================
   -- 4. Generate Single-Elimination Brackets for all Sparring events (2–16 athletes)
   -- ============================================================
-  CREATE TEMP TABLE _bracket_slots (
+  CREATE TEMP TABLE IF NOT EXISTS _bracket_slots (
     round_idx INT,
     slot_idx INT,
     match_id UUID
   ) ON COMMIT DROP;
+  TRUNCATE _bracket_slots;
 
   FOR v_ev IN
     SELECT e.id, e.name, e.rounds, e.round_duration_seconds, e.break_duration_seconds
