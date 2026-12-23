@@ -434,7 +434,7 @@ export default function ResultsPage() {
                 <div className="flex flex-col gap-4">
                   {subEvents.map((sub) => {
                     const isForm = isFormCategory(sub.category);
-                    const rows: StandingRow[] = isForm
+                    const rows: StandingRow[] = (isForm
                       ? [...sub.matches]
                           .sort((a, b) => b.blue_score - a.blue_score)
                           .map((m, idx) => ({
@@ -452,7 +452,8 @@ export default function ResultsPage() {
                             team: m.blue?.team,
                             detail: (m.blue_score / 10).toFixed(1),
                           }))
-                      : computeSparringStandings(sub.matches);
+                      : computeSparringStandings(sub.matches)
+                    ).slice(0, 4);
 
                     return (
                       <div key={sub.eventId} className="print:break-inside-avoid">
