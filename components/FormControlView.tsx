@@ -40,16 +40,23 @@ export default function FormControlView({
     return () => clearInterval(timer);
   }, [match]);
 
-  useEffect(() => {
-    setOnline(true);
-    // Load initial scores
-    supabase
+  const loadScores = useCallback(async () => {
+    const { data, error: fetchErr } = await supabase
       .from('form_scores')
       .select('*')
       .eq('match_id', match.id)
-      .then(({ data }) => {
-        if (data) setScores(data);
-      });
+      .order('created_at', { ascending: true });
+    if (!fetchErr && data) {
+      setScores(data);
+    }
+  }, [match.id]);
+
+  useEffect(() => {
+    setOnline(true);
+    setScores([]);
+    setSubmitting(false);
+    setError(null);
+    loadScores();
 
     // Load next match
     supabase
@@ -60,22 +67,30 @@ export default function FormControlView({
       .order('match_number', { ascending: true })
       .limit(1)
       .then(({ data }) => {
-        if (data?.[0]) setNextMatch(data[0] as Match);
+        setNextMatch((data?.[0] as Match | undefined) ?? null);
       });
 
     const ch = supabase
       .channel(`ctrl-${match.id}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'form_scores', filter: `match_id=eq.${match.id}` }, (payload) => {
-        if (payload.eventType === 'INSERT') {
+        if (payload.eventType === 'INSERT' || payload.eventType === 'UPDATE') {
           setScores((prev) => [...prev.filter((s) => s.judge_id !== payload.new.judge_id), payload.new]);
+        } else if (payload.eventType === 'DELETE') {
+          setScores((prev) => prev.filter((s) => s.id !== payload.old?.id));
         }
       })
       .subscribe();
 
+    // Fallback poll every 2s so no judge submission is ever missed if Realtime drops a packet
+    const poll = setInterval(() => {
+      loadScores();
+    }, 2000);
+
     return () => {
+      clearInterval(poll);
       supabase.removeChannel(ch);
     };
-  }, [match.id, match.event_id]);
+  }, [match.id, match.event_id, loadScores]);
 
   const commitAverage = async () => {
     if (scores.length === 0) return;

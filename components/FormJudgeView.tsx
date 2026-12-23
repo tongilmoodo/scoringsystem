@@ -46,12 +46,16 @@ export default function FormJudgeView({
     return () => clearInterval(timer);
   }, [match, serverOffset]);
 
-  // Sync match status
+  // Sync match status (only reset score/submitted when switching to a different match)
   useEffect(() => {
     setMatch(initialMatch);
+  }, [initialMatch]);
+
+  useEffect(() => {
     setScore(100);
     setSubmitted(false);
-  }, [initialMatch]);
+    setError(null);
+  }, [initialMatch.id]);
 
   useEffect(() => {
     const ch = supabase
@@ -72,10 +76,14 @@ export default function FormJudgeView({
 
   const submitScore = async () => {
     if (submitted) return;
+    if (!user?.id) {
+      setError('Judge session not found — please log in again');
+      return;
+    }
     try {
-      const { data, error: err } = await supabase.rpc('submit_form_score', {
+      const { error: err } = await supabase.rpc('submit_form_score', {
         p_match_id: match.id,
-        p_judge_id: user?.id,
+        p_judge_id: user.id,
         p_score: score,
       });
       if (err) throw err;
