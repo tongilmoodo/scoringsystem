@@ -54,7 +54,6 @@ BEGIN
 
   -- JUNIOR GIRLS - FORMS (Yellow Belt)
   ('Esther Sifuna',              'Kenya', 'KE', 'Junior Girls — Forms — Yellow Belt'),
-  ('Zulpha Kadzo Hassan',        'Kenya', 'KE', 'Junior Girls — Forms — Yellow Belt'),
 
   -- YOUTH MALE - FORMS (White Belt)
   ('Liam Mwangecho',             'Kenya', 'KE', 'Youth Male — Forms — White Belt'),

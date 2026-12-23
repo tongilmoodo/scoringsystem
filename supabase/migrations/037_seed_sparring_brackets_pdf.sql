@@ -59,7 +59,6 @@ BEGIN
   ('Griffin Nyongesa',           'Kenya', 'KE', 'Individual Sparring — Boys Junior — 12 Years'),
 
   -- GIRLS JUNIOR
-  ('Zulpha Kadzo Hassan',        'Kenya', 'KE', 'Individual Sparring — Girls Junior — 12 Years'),
   ('Esther Sifuna',              'Kenya', 'KE', 'Individual Sparring — Girls Junior — 12 Years'),
 
   -- MALE YOUTH
