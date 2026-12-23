@@ -108,6 +108,7 @@ BEGIN
   ('Joseph Mutua',               'Kenya', 'KE', 'Adult Male — Forms — Below Black Belt'),
   ('John Mbagi',                 'Kenya', 'KE', 'Adult Male — Forms — Below Black Belt'),
   ('Peter Kazungu',              'Kenya', 'KE', 'Adult Male — Forms — Below Black Belt'),
+  ('Bumsan Ntahonkuriye',        'Kenya', 'KE', 'Adult Male — Forms — Below Black Belt'),
 
   -- ADULT FEMALE - FORMS BELOW BLACK BELT (2 athletes)
   ('Deborah Machuma',            'Kenya', 'KE', 'Adult Female — Forms — Below Black Belt'),

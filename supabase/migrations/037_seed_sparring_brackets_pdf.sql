@@ -91,6 +91,7 @@ BEGIN
   ('Andrew Barasa',              'Kenya', 'KE', 'Individual Sparring — Male Adult Below Black Belt — Green — 56–65 Kgs'),
   ('Tonex Masika',               'Kenya', 'KE', 'Individual Sparring — Male Adult Below Black Belt — Green — 56–65 Kgs'),
   ('Aluanos Muloma',             'Kenya', 'KE', 'Individual Sparring — Male Adult Below Black Belt — Green — 56–65 Kgs'),
+  ('Bumsan Ntahonkuriye',        'Kenya', 'KE', 'Individual Sparring — Male Adult Below Black Belt — Green — 56–65 Kgs'),
   ('Preston Mwakio',             'Kenya', 'KE', 'Individual Sparring — Male Adult Below Black Belt — Green — 66–75 Kgs'),
   ('Samuel Odhiambo',            'Kenya', 'KE', 'Individual Sparring — Male Adult Below Black Belt — Green — 66–75 Kgs'),
   ('Tony Simiyu',                'Kenya', 'KE', 'Individual Sparring — Male Adult Below Black Belt — Green — 66–75 Kgs'),
