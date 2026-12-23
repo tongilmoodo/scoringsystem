@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase/client';
 import CourtDisplay from '@/components/CourtDisplay';
 import { formatSupabaseError, useLoadTimeout } from '@/lib/loadState';
 import LoadFallback from '@/components/ui/LoadFallback';
+import { useTvKiosk, requestKioskFullscreen } from '@/lib/useKiosk';
 import type { Tournament } from '@/lib/types';
 
 // Public single-court display; auto-detects the active tournament.
@@ -17,6 +18,8 @@ export default function PublicSingleCourt() {
   const [attempt, setAttempt] = useState(0);
   const timedOut = useLoadTimeout(loading ? 'loading' : 'ready', attempt);
   const retry = () => setAttempt((n) => n + 1);
+
+  useTvKiosk();
 
   useEffect(() => {
     // NEVER read match ID from cache on public scoreboard
@@ -63,7 +66,7 @@ export default function PublicSingleCourt() {
     );
   }
   return (
-    <main className="screen-fill overflow-hidden bg-black">
+    <main onClick={requestKioskFullscreen} className="screen-fill kiosk overflow-hidden bg-black">
       <CourtDisplay court={court} tournamentId={tournament.id} big />
     </main>
   );

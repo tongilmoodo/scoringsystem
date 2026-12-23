@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase/client';
 import CourtDisplay from '@/components/CourtDisplay';
 import { formatSupabaseError, useLoadTimeout } from '@/lib/loadState';
 import LoadFallback from '@/components/ui/LoadFallback';
+import { useTvKiosk, requestKioskFullscreen } from '@/lib/useKiosk';
 import type { Tournament } from '@/lib/types';
 
 // Public landing: shows ONLY the live scoreboard. Auto-detects the active
@@ -18,6 +19,8 @@ export default function PublicScoreboard() {
   const timedOut = useLoadTimeout(loading ? 'loading' : 'ready', attempt);
   const retry = () => setAttempt((n) => n + 1);
   const [eventNames, setEventNames] = useState<Record<number, string>>({});
+
+  useTvKiosk();
 
   useEffect(() => {
     // NEVER read match ID from cache on public scoreboard
@@ -102,7 +105,7 @@ export default function PublicScoreboard() {
 
   const courts = Array.from({ length: tournament.courts_count }, (_, i) => i + 1);
   return (
-    <main className="screen-fill flex flex-col gap-3 overflow-hidden bg-bg-dark p-3">
+    <main onClick={requestKioskFullscreen} className="screen-fill kiosk flex flex-col gap-3 overflow-hidden bg-bg-dark p-3">
       <div className={`grid min-h-0 flex-1 gap-3 ${courts.length > 1 ? 'md:grid-cols-2' : ''}`}>
         {courts.map((c) => (
           <CourtDisplay key={c} court={c} tournamentId={tournament.id} eventName={eventNames[c]} />

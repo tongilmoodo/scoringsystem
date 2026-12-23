@@ -5,7 +5,7 @@ import { useParams } from 'next/navigation';
 import CourtDisplay from '@/components/CourtDisplay';
 import { useTournamentBySlug } from '@/lib/useTournament';
 import { useLoadTimeout } from '@/lib/loadState';
-import { useKiosk, requestKioskFullscreen } from '@/lib/useKiosk';
+import { useTvKiosk, requestKioskFullscreen } from '@/lib/useKiosk';
 import LoadFallback from '@/components/ui/LoadFallback';
 
 export default function SingleCourtScoreboard() {
@@ -15,7 +15,7 @@ export default function SingleCourtScoreboard() {
   const { tournament, loading, error, retry, attempt } = useTournamentBySlug(slug);
   const timedOut = useLoadTimeout(loading ? 'loading' : 'ready', attempt);
 
-  useKiosk(false);
+  useTvKiosk();
 
   useEffect(() => {
     if (typeof window !== 'undefined') localStorage.removeItem('scoreboard_match_id');
