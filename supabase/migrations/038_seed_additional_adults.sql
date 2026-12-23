@@ -26,8 +26,8 @@ BEGIN
   END IF;
 
   -- Ensure Female Adult Below Black Belt White 56–65 Kgs event exists
-  INSERT INTO events (tournament_id, name, category, gender, age_group, belt_rank, division, rounds, round_duration_seconds, break_duration_seconds, timer_duration_seconds, status)
-  SELECT v_tid, 'Individual Sparring — Female Adult Below Black Belt — White — 56–65 Kgs', 'sparring_kumite', 'female'::gender_type, 'adult', 'White Belt', '56–65 Kgs', 2, 120, 30, 120, 'live'
+  INSERT INTO events (tournament_id, name, category, gender, age_group, belt_rank, division, rounds, round_duration_seconds, break_duration_seconds, timer_duration_seconds)
+  SELECT v_tid, 'Individual Sparring — Female Adult Below Black Belt — White — 56–65 Kgs', 'sparring_kumite', 'female'::gender_type, 'adult', 'White Belt', '56–65 Kgs', 2, 120, 30, 120
   WHERE NOT EXISTS (
     SELECT 1 FROM events e
     WHERE e.tournament_id = v_tid

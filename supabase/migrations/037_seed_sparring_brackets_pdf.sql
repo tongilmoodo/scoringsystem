@@ -21,8 +21,8 @@ BEGIN
   END IF;
 
   -- Ensure White & Yellow Below Black Belt Adult Sparring events exist if needed
-  INSERT INTO events (tournament_id, name, category, gender, age_group, belt_rank, division, rounds, round_duration_seconds, break_duration_seconds, timer_duration_seconds, status)
-  SELECT v_tid, v.name, 'sparring_kumite', v.gender, 'adult', v.belt_rank, v.division, 2, 120, 30, 120, 'live'
+  INSERT INTO events (tournament_id, name, category, gender, age_group, belt_rank, division, rounds, round_duration_seconds, break_duration_seconds, timer_duration_seconds)
+  SELECT v_tid, v.name, 'sparring_kumite', v.gender, 'adult', v.belt_rank, v.division, 2, 120, 30, 120
   FROM (VALUES
     ('Individual Sparring — Male Adult Below Black Belt — White — 45–55 Kgs',   'male'::gender_type,   'White Belt',  '45–55 Kgs'),
     ('Individual Sparring — Male Adult Below Black Belt — White — 56–65 Kgs',   'male'::gender_type,   'White Belt',  '56–65 Kgs'),
