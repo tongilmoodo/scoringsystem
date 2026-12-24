@@ -156,6 +156,35 @@ export function generateBracket(
     }))
   );
 
+  // If there are semi-finals (size >= 4), add a 3rd-place playoff match
+  // right before the Final so the two semi-final losers face each other.
+  if (size >= 4) {
+    rounds[rounds.length - 1].unshift({
+      id: crypto.randomUUID(),
+      event_id: eventId,
+      court_number: null,
+      round: 'third_place',
+      match_number: 0,
+      current_round: 1,
+      total_rounds: eventRules.rounds,
+      blue_athlete_id: null,
+      red_athlete_id: null,
+      blue_score: 0,
+      red_score: 0,
+      blue_fouls: 0,
+      red_fouls: 0,
+      status: 'scheduled' as const,
+      winner_id: null,
+      win_method: null,
+      timer_seconds: eventRules.round_duration_seconds,
+      max_time: eventRules.round_duration_seconds,
+      break_timer_seconds: eventRules.break_duration_seconds,
+      takedown_timer_seconds: 30,
+      next_match_id: null,
+      next_match_position: null,
+    });
+  }
+
   // Number matches and link each one to its next match.
   let matchNumber = 1;
   for (let r = 0; r < rounds.length; r++) {
@@ -163,7 +192,12 @@ export function generateBracket(
       const m = rounds[r][i];
       m.match_number = matchNumber++;
       if (r + 1 < rounds.length) {
-        const next = rounds[r + 1][Math.floor(i / 2)];
+        const nextRound = rounds[r + 1];
+        // The last round may contain [third_place, final]; always link winners to the final (last element).
+        const next =
+          r + 1 === rounds.length - 1
+            ? nextRound[nextRound.length - 1]
+            : nextRound[Math.floor(i / 2)];
         m.next_match_id = next.id;
         m.next_match_position = i % 2 === 0 ? 'blue' : 'red';
       }

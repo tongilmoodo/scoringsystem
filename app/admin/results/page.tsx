@@ -117,9 +117,15 @@ function computeSparringStandings(matches: Match[]): StandingRow[] {
   const byRound = (r: Match['round']) => matches.filter((m) => m.round === r && m.winner_id);
 
   // Only include participants who reached & completed the Final (1st Gold & 2nd Silver)
+  // plus the 3rd-place playoff (3rd Bronze & 4th)
   for (const m of byRound('final')) {
     pushAthlete(winnerOf(m), '1st — Gold', `Final: ${scoreLine(m)}`);
     pushAthlete(loserOf(m), '2nd — Silver', `Final: ${scoreLine(m)}`);
+  }
+
+  for (const m of byRound('third_place')) {
+    pushAthlete(winnerOf(m), '3rd — Bronze', `3rd Place: ${scoreLine(m)}`);
+    pushAthlete(loserOf(m), '4th', `3rd Place: ${scoreLine(m)}`);
   }
 
   return rows;
@@ -193,13 +199,16 @@ export default function ResultsPage() {
       if (ranked[1]) add(ranked[1].blue?.country_code, 'silver');
       if (ranked[2]) add(ranked[2].blue?.country_code, 'bronze');
     } else {
+      const hasThirdPlace = matches.some((m) => m.round === 'third_place' && m.winner_id);
       matches.forEach((m) => {
         if (!m.winner_id) return;
         if (m.round === 'final') {
           add(winnerOf(m)?.country_code, 'gold');
           add(loserOf(m)?.country_code, 'silver');
         }
-        if (m.round === 'semi_final') {
+        if (m.round === 'third_place') {
+          add(winnerOf(m)?.country_code, 'bronze');
+        } else if (!hasThirdPlace && m.round === 'semi_final') {
           add(loserOf(m)?.country_code, 'bronze');
         }
       });
