@@ -214,10 +214,12 @@ export function generateBracket(
       m.status = 'completed';
       m.winner_id = pair[0].id;
       m.win_method = 'withdrawal'; // recorded as a walkover
-      const next = rounds[1]?.[Math.floor(i / 2)];
-      if (next) {
-        if (i % 2 === 0) next.blue_athlete_id = pair[0].id;
-        else next.red_athlete_id = pair[0].id;
+      if (m.next_match_id) {
+        const next = rounds[1]?.find((x) => x.id === m.next_match_id);
+        if (next) {
+          if (m.next_match_position === 'blue') next.blue_athlete_id = pair[0].id;
+          else next.red_athlete_id = pair[0].id;
+        }
       }
     }
   });
