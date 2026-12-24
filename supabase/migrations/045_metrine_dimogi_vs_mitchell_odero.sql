@@ -71,7 +71,7 @@ BEGIN
       blue_athlete_id, red_athlete_id, status,
       timer_seconds, max_time, break_timer_seconds, takedown_timer_seconds
     ) VALUES (
-      v_eid, NULL, 'final', v_match_num, 1, 2,
+      v_eid, NULL, 'third_place', v_match_num, 1, 2,
       v_mitchell_id, v_metrine_id, 'scheduled',
       120, 120, 30, 30
     );
