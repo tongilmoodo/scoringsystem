@@ -175,6 +175,14 @@ export default function ResultsPage() {
   const winnerOf = (m: Match) => (m.winner_id === m.blue_athlete_id ? m.blue : m.red);
   const loserOf = (m: Match) => (m.winner_id === m.blue_athlete_id ? m.red : m.blue);
   const eventOf = (m: Match) => m.events ?? (m.event as Match['events']);
+  const isSpecialMatch = (m: Match) => {
+    const ev = eventOf(m);
+    return (
+      ev?.division?.toLowerCase() === 'special match' ||
+      (ev?.name?.toLowerCase().includes('special match') ?? false)
+    );
+  };
+  const officialCompleted = completed.filter((m) => !isSpecialMatch(m));
 
   // Medal table: for Form/Special Technique events, top 3 by score; for Sparring, final winner = gold, final loser = silver, SF losers = bronze.
   const medalMap: Record<string, MedalRow> = {};
@@ -184,7 +192,7 @@ export default function ResultsPage() {
     medalMap[country][key] += 1;
   };
 
-  const allByEvent = completed.reduce((acc, m) => {
+  const allByEvent = officialCompleted.reduce((acc, m) => {
     acc[m.event_id] = acc[m.event_id] ?? [];
     acc[m.event_id].push(m);
     return acc;
@@ -236,7 +244,7 @@ export default function ResultsPage() {
     subEvents: SubEventGroup[];
   };
 
-  const clusterMap = completed.reduce((acc, m) => {
+  const clusterMap = officialCompleted.reduce((acc, m) => {
     const evName = eventOf(m)?.name ?? 'Unnamed Event';
     const evCat = eventOf(m)?.category ?? '';
     const { clusterKey, clusterTitle, order, subLabel } = getClusterForEvent(evName);
@@ -303,8 +311,8 @@ export default function ResultsPage() {
 
   const filteredCompleted =
     clusterFilter === 'all'
-      ? completed
-      : completed.filter((m) => getClusterForEvent(eventOf(m)?.name ?? '').clusterKey === clusterFilter);
+      ? officialCompleted
+      : officialCompleted.filter((m) => getClusterForEvent(eventOf(m)?.name ?? '').clusterKey === clusterFilter);
 
   function exportExcel() {
     const rows: (string | number)[][] = [
